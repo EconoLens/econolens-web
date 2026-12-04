@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-neutral-900">
           Privacy Policy
         </h1>
-        <p className="mt-2 text-sm text-neutral-500">Last updated: September 2026</p>
+        <p className="mt-2 text-sm text-neutral-500">Last updated: December 2026</p>
       </header>
       <div className="mt-10 space-y-8 text-base leading-relaxed text-neutral-700">
         <section>
@@ -90,6 +90,25 @@ export default function PrivacyPage() {
               www.aboutads.info/choices
             </a>
             .
+          </p>
+          <p className="mt-3">
+            To learn how Google uses information from sites that use its services, see{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 underline"
+            >
+              How Google uses information from sites or apps that use our services
+            </a>
+            .
+          </p>
+          <p className="mt-3">
+            <strong>Visitors in the EEA, the UK and Switzerland:</strong> consent for cookies
+            and personalised advertising is collected through Google&apos;s certified consent
+            management platform, which follows the IAB Transparency &amp; Consent Framework.
+            You can review or change your choices at any time through the privacy settings
+            link shown on the site.
           </p>
         </section>
         <section>
