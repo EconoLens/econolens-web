@@ -25,6 +25,18 @@ import { useEffect, useState } from 'react'
 
 const STORAGE_KEY = 'econolens_cookie_consent'
 
+// Set by src/middleware.ts. 'tcf' = visitor is in the EEA, UK or Switzerland, where
+// Google's certified consent message (AdSense Privacy & messaging) collects consent
+// instead of this banner. Until that message is published, these visitors simply stay
+// on the 'denied' defaults, which is the safe side.
+function inTcfRegion(): boolean {
+  try {
+    return document.cookie.split('; ').some((c) => c === 'el_region=tcf')
+  } catch {
+    return false
+  }
+}
+
 declare global {
   interface Window {
     gtag?: (...args: any[]) => void
@@ -35,6 +47,7 @@ export default function CookieConsent() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
+    if (inTcfRegion()) return
     try {
       const existing = window.localStorage.getItem(STORAGE_KEY)
       if (!existing) setVisible(true)
