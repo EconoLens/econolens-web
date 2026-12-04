@@ -51,8 +51,8 @@ const INDIA_STATIC = [
   { id: 'IN_UNEMP', slug: 'india-unemployment', name: 'India Unemployment', value: '4.9', unit: '%', country: 'IN', category: 'Employment', change: -0.1, trend: 'down' as const, date: '2026-11-16', isStatic: true, source: 'MoSPI — Periodic Labour Force Survey (PLFS)', sourceUrl: 'https://www.mospi.gov.in' },
   // October 2026 merchandise trade balance (exports 49.47, imports 89.35, released 13 Nov 2026); September -30.21 Bn USD
   { id: 'IN_TRADE', slug: 'india-trade-balance', name: 'India Trade Balance', value: '-39.88', unit: 'Bn USD', country: 'IN', category: 'Trade', change: -9.67, trend: 'down' as const, date: '2026-11-13', isStatic: true, source: 'Ministry of Commerce & Industry', sourceUrl: 'https://commerce.gov.in' },
-  // Week ended 20 Nov 2026 (RBI Weekly Statistical Supplement, 27 Nov 2026); prior week 705.342
-  { id: 'IN_FOREX', slug: 'india-forex-reserves', name: 'India Forex Reserves', value: '700.9', unit: 'Bn USD', country: 'IN', category: 'Forex', change: -4.44, trend: 'down' as const, date: '2026-11-20', isStatic: true, source: 'Reserve Bank of India', sourceUrl: 'https://www.rbi.org.in' },
+  // Week ended 27 Nov 2026 (RBI Governor, policy statement 4 Dec 2026); prior week 700.90
+  { id: 'IN_FOREX', slug: 'india-forex-reserves', name: 'India Forex Reserves', value: '699.4', unit: 'Bn USD', country: 'IN', category: 'Forex', change: -1.5, trend: 'down' as const, date: '2026-11-27', isStatic: true, source: 'Reserve Bank of India', sourceUrl: 'https://www.rbi.org.in' },
 ]
 
 export const INDICATOR_COUNT = FRED_SERIES.length + INDIA_STATIC.length // 14
