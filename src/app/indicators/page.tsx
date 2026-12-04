@@ -37,6 +37,13 @@ async function loadIndicators(): Promise<{ indicators: IndicatorRow[]; error: st
   }
 }
 
+// The value is shown in trillions ("$24.67T"); label the unit to match (2026-12-04).
+function unitLabel(value: string, unit: string): string {
+  const num = parseFloat(value);
+  if (unit === 'Billions USD' && Math.abs(num) >= 1000) return 'USD, real (chained 2017 $), SAAR';
+  return unit;
+}
+
 function formatValue(value: string, unit: string): string {
   if (!value || value === 'N/A') return '—';
   const num = parseFloat(value);
@@ -103,7 +110,7 @@ export default async function IndicatorsPage() {
                 </p>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 8 }}>
                   <p className="data-number">{formatValue(ind.value, ind.unit)}</p>
-                  <span style={{ fontSize: 13, color: 'var(--muted)', fontFamily: "'Space Mono', monospace" }}>{ind.unit}</span>
+                  <span style={{ fontSize: 13, color: 'var(--muted)', fontFamily: "'Space Mono', monospace" }}>{unitLabel(ind.value, ind.unit)}</span>
                 </div>
                 <p className={`font-mono-data ${ch.cls}`} style={{ fontSize: 13, marginBottom: 14 }}>
                   {ch.text} <span style={{ color: 'var(--muted)', fontSize: 11 }}>vs prior</span>
