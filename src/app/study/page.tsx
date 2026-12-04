@@ -96,7 +96,7 @@ export default async function StudyPage() {
 
   const tracks = TRACKS.map((t) => ({
     ...t,
-    live: t.topics.filter((x) => bySlug.has(x.slug) && x.slug !== featuredSlug),
+    live: t.topics.filter((x) => bySlug.has(x.slug)),
     liveCount: t.topics.filter((x) => bySlug.has(x.slug)).length,
     upcoming: t.topics.filter((x) => !bySlug.has(x.slug)),
   }))

@@ -30,6 +30,15 @@ const nextConfig = {
       // Legacy RSS-template article pages (generic filler text + sign-in paywall).
       // Every real article lives at /news/[slug]; nothing links here any more.
       { source: '/articles/:slug', destination: '/articles', permanent: true },
+      // Articles link to indicator pages by their CMS slug. Where that indicator
+      // already has a page under another slug, send readers there (2026-12-04).
+      { source: '/indicators/india-rbi-repo-rate', destination: '/indicators/rbi-repo-rate', permanent: true },
+      { source: '/indicators/india-cpi-yoy', destination: '/indicators/india-cpi-inflation', permanent: true },
+      { source: '/indicators/usd-inr', destination: '/indicators/usd-inr-exchange-rate', permanent: true },
+      { source: '/indicators/brent-crude', destination: '/indicators/crude-oil-brent', permanent: true },
+      { source: '/indicators/us-unemployment-rate', destination: '/indicators/us-unemployment', permanent: true },
+      { source: '/indicators/us-fed-funds-effective', destination: '/indicators/fed-funds-rate', permanent: true },
+      { source: '/indicators/us-cpi-yoy', destination: '/indicators/us-cpi', permanent: true },
     ];
   },
   async headers() {

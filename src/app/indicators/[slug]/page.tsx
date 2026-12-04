@@ -31,6 +31,12 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   }
 }
 
+// The value is shown in trillions ("$24.67T"); label the unit to match (2026-12-04).
+function unitLabel(value: number | null, unit: string): string {
+  if (value != null && unit === 'Billions USD' && Math.abs(value) >= 1000) return 'USD, real (chained 2017 $), SAAR'
+  return unit
+}
+
 function formatValue(value: number | null, unit: string): string {
   if (value == null || Number.isNaN(value)) return '—'
   if (unit === 'Billions USD' && Math.abs(value) >= 1000) return `$${(value / 1000).toFixed(2)}T`
@@ -108,7 +114,7 @@ export default async function IndicatorDetailPage({ params }: { params: { slug: 
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '2rem', color: 'var(--text-primary)' }}>
               {formatValue(indicator.latestValue, indicator.unit)}
             </span>
-            <span style={{ fontSize: '0.9375rem', color: 'var(--text-tertiary)' }}>{indicator.unit}</span>
+            <span style={{ fontSize: '0.9375rem', color: 'var(--text-tertiary)' }}>{unitLabel(indicator.latestValue, indicator.unit)}</span>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9375rem', color: change.color }}>{change.text}</span>
           </div>
           {indicator.latestDate && (
