@@ -39,6 +39,9 @@ const isPublicRoute = createRouteMatcher([
   '/api/webhooks(.*)',
   '/api/indicators(.*)',
   '/api/newsletter(.*)',
+  // Inbox automation cron. Not public in practice: the route itself rejects any
+  // request without `Authorization: Bearer $CRON_SECRET` (sent by Vercel Cron).
+  '/api/cron(.*)',
   '/sitemap.xml',
   '/robots.txt',
   '/llms.txt',

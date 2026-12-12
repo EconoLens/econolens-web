@@ -4,6 +4,11 @@ const nextConfig = {
   typescript: { ignoreBuildErrors: true },
   eslint: { ignoreDuringBuilds: true },
   reactStrictMode: true,
+  // Inbox automation (/api/cron/inbox): load these Node mail/document libraries
+  // from node_modules at runtime instead of bundling them.
+  experimental: {
+    serverComponentsExternalPackages: ['imapflow', 'mailparser', 'nodemailer', 'mammoth', 'pdf-parse'],
+  },
   // Fixed 2026-08-05: econolens.co.in (apex) and www.econolens.co.in were
   // both live and serving content with no canonical redirect between them.
   // Google Search Console flagged 29 pages as "Duplicate without

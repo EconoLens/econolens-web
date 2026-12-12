@@ -1,5 +1,8 @@
 {
   "version": 2,
+  "crons": [
+    { "path": "/api/cron/inbox", "schedule": "30 3 * * *" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
