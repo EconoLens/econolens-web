@@ -9,6 +9,8 @@ import category from './category'
 import economicIndicator from './economicIndicator'
 import siteSettings from './siteSettings'
 import product from './product'
+import researchSubmission from './researchSubmission'
+import inboundEmail from './inboundEmail'
 
 export const schemaTypes = [
   // Content (most used — shown first)
@@ -17,6 +19,10 @@ export const schemaTypes = [
 
   // People
   contributor,
+
+  // Research Briefs intake + info@ inbox (written by /api/cron/inbox)
+  researchSubmission,
+  inboundEmail,
 
   // Data / Product
   economicIndicator,

@@ -1357,7 +1357,25 @@ worth getting rather than relying on this note indefinitely.
 
 ---
 
-*ECONOLENS CLOUD HQ — CLAUDE.md v2.8*
+### Session 15 — December 12, 2026 — Research Briefs intake + info@ inbox automation
+
+- **Decision (KP):** open a Research Briefs segment, where scholars publish plain-language summaries of their own thesis
+  results. Editor-reviewed, never "peer-reviewed", no author fees. Seed it with invited scholars before opening publicly.
+- **Built (branch `feat/inbox-automation-research-briefs-2026-12-12`):** `/api/cron/inbox` reads info@econolens.co.in
+  over Hostinger IMAP. Each email is logged in Sanity (`inboundEmail`) and sorted into submission / partnership /
+  enquiry / feedback / automated / spam. Submissions become a `researchSubmission` with the PDF/DOCX stored and an
+  advisory pre-check. Replies are fixed templates sent over Hostinger SMTP, with a copy in Sent. KP gets a summary
+  email after each run.
+- **Safety:** replies only when `INBOX_AUTOREPLY_ENABLED=true`. Never replies to bounces, auto-replies, list mail, spam
+  or mail older than 48h, and sends at most 2 replies per sender per 24h. Nothing is ever published automatically.
+  `?dry=1` previews a run with no writes.
+- `/api/cron` added to the middleware public list. The route enforces `Bearer $CRON_SECRET` itself.
+- **KP setup pending:** Vercel env vars `CRON_SECRET`, `INBOX_EMAIL_PASSWORD`, `INBOX_NOTIFY_EMAIL`. Vercel Cron runs
+  daily at 09:00 IST (the Hobby-plan limit). Running more often needs Pro or an external scheduler.
+
+---
+
+*ECONOLENS CLOUD HQ — CLAUDE.md v2.9*
 *Next update trigger: new tool adoption, pricing change, schema change, phase transition*
 *File location: /econolens/CLAUDE.md (root of project)*
 *This file must be committed and pushed to GitHub in the same session it's edited — a local-only
